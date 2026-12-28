@@ -1,10 +1,15 @@
+import logging
 import pandas as pd
 
 from datamedic.validation import validate_file, validate_dataframe
 
+logger = logging.getLogger(__name__)
+
 
 def load_dataset(file_path: str) -> pd.DataFrame:
     """Load and validate a dataset."""
+
+    logger.info("Loading dataset: %s", file_path)
 
     path = validate_file(file_path)
     extension = path.suffix.lower()
@@ -26,5 +31,11 @@ def load_dataset(file_path: str) -> pd.DataFrame:
         raise ValueError(f"Unable to read dataset: {path}") from e
 
     validate_dataframe(df)
+
+    logger.info(
+        "Dataset loaded successfully: %s rows, %s columns",
+        df.shape[0],
+        df.shape[1]
+    )
 
     return df
