@@ -7,7 +7,19 @@ logger = logging.getLogger(__name__)
 
 
 def load_dataset(file_path: str) -> pd.DataFrame:
-    """Load and validate a dataset."""
+    """
+    Load a dataset from a CSV, Excel, or JSON file.
+
+    Args:
+        file_path: Path to the dataset.
+
+    Returns:
+        A pandas DataFrame.
+
+    Raises:
+        FileNotFoundError: If the file does not exist.
+        ValueError: If the format is unsupported or the dataset is invalid.
+    """
 
     logger.info("Loading dataset: %s", file_path)
 
